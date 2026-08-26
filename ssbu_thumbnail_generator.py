@@ -54,8 +54,8 @@ with open(VODS, newline='', encoding=ENCODING) as csv_file:
         player_2_character.append(line[6])
 
 for num in range(len(tournament)):
-    background = Image.open(BACKGROUND_PATH).resize((1280, 720))
-    logo = Image.open(LOGO_PATH).resize(LOGO_SIZE)
+    background = Image.open(BACKGROUND_PATH).resize((1280, 720)).convert("RGBA")
+    logo = Image.open(LOGO_PATH).resize(LOGO_SIZE).convert("RGBA")
     
     # Read character murals
     character_1 = None
