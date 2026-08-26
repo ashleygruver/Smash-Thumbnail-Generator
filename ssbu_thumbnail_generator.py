@@ -15,7 +15,7 @@ VODS = config["vods"]
 BACKGROUND_PATH = config["background_path"]
 LOGO_PATH = config['logo_path']
 LOGO_SIZE = config['logo_size']
-COLOR_RECTANGLE = config['rect_color']
+COLOR_RECTANGLE = config['rect_color'] if type(config['rect_color']) is list else [config['rect_color'],config['rect_color'],config['rect_color'],config['rect_color']]
 COLOR_TRIANGLE = config['tri_color']
 RENDER_SOURCE = config['render']
 ENCODING = None if config['encoding'] == "None" else config['encoding']
@@ -114,11 +114,11 @@ for num in range(len(tournament)):
         ImageDraw.Draw(background).polygon(triangle_ur, fill=COLOR_TRIANGLE, outline=COLOR_TRIANGLE)
         ImageDraw.Draw(background).polygon(triangle_ll, fill=COLOR_TRIANGLE, outline=COLOR_TRIANGLE)
         ImageDraw.Draw(background).polygon(triangle_lr, fill=COLOR_TRIANGLE, outline=COLOR_TRIANGLE)
-    
-    ImageDraw.Draw(background).polygon(rectangle_ul, fill=COLOR_RECTANGLE, outline=COLOR_RECTANGLE)
-    ImageDraw.Draw(background).polygon(rectangle_ur, fill=COLOR_RECTANGLE, outline=COLOR_RECTANGLE)
-    ImageDraw.Draw(background).polygon(rectangle_ll, fill=COLOR_RECTANGLE, outline=COLOR_RECTANGLE)
-    ImageDraw.Draw(background).polygon(rectangle_lr, fill=COLOR_RECTANGLE, outline=COLOR_RECTANGLE)
+
+    ImageDraw.Draw(background).polygon(rectangle_ul, fill=COLOR_RECTANGLE[0], outline=COLOR_RECTANGLE[0])
+    ImageDraw.Draw(background).polygon(rectangle_ur, fill=COLOR_RECTANGLE[1], outline=COLOR_RECTANGLE[1])
+    ImageDraw.Draw(background).polygon(rectangle_ll, fill=COLOR_RECTANGLE[2], outline=COLOR_RECTANGLE[2])
+    ImageDraw.Draw(background).polygon(rectangle_lr, fill=COLOR_RECTANGLE[3], outline=COLOR_RECTANGLE[3])
     
     # Create the text layer
     text_layer = Image.new('L', (1280, 720))
